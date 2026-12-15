@@ -450,3 +450,7 @@ fieldset{border:0;padding:0;margin:0 0 1rem}
 .footer .social a{color:#D7E2DB}
 .social-dark a{border-color:var(--forest);color:var(--forest)}
 .social-dark a:hover{color:var(--carbon)}
+
+/* Fila de botones (p. ej. promo): misma altura y alineados aunque mezclen <a> y <button> */
+.btn-row{display:flex;flex-wrap:wrap;gap:.75rem;align-items:stretch}
+.btn-row .btn{margin:0}

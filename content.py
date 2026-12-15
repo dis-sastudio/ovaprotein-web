@@ -397,7 +397,7 @@ def PAGES_CONTENT(c):
 <li>Te enviamos los datos bancarios y el costo del envío a tu ciudad.</li>
 <li>Envías el comprobante y despachamos tu pedido.</li>
 </ol>
-<p><a class="btn btn-wa" href="{wa(f"Hola, quiero la promo de 2 OVA PRO+ por {promo_price} por transferencia.")}">{c["ICON_WA"]} Pedir la promo</a> <button type="button" class="btn btn-ghost" data-add="ova-pro-500" data-qty-min="2" data-pay="transfer">Agregar 2 al carrito</button></p>
+<p class="btn-row"><a class="btn btn-wa" href="{wa(f"Hola, quiero la promo de 2 OVA PRO+ por {promo_price} por transferencia.")}">{c["ICON_WA"]} Pedir la promo</a> <button type="button" class="btn btn-ghost" data-add="ova-pro-500" data-qty-min="2" data-pay="transfer">Agregar 2 al carrito</button></p>
 <p style="font-size:.92rem;color:var(--muted)">Válida solo con pago por transferencia o depósito{f"; con tarjeta el precio es {money(p500['price'])} por bolsa" if CARD else ""}. El envío no está incluido. Precios con IVA incluido. Promoción válida hasta agotar stock o hasta que se anuncie su cambio en esta página.</p>
 <p style="font-size:.92rem">¿Tienes un gimnasio o quieres distribuir? <a href="{wa("Hola, quiero información de precios de mayoreo de OVA PRO+.")}">Pregunta por precios de mayoreo</a>.</p>
 </div></div>
