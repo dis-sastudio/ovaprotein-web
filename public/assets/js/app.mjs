@@ -86,8 +86,9 @@ function renderDrawer() {
   $('footer', drawer).hidden = false;
   items.innerHTML = o.lines.map((l) => lineHtml(l)).join('');
   const pr = (catalog.promotions || [])[0];
-  // Sin comparar precios entre formas de pago: solo se informa la promo vigente.
-  $('.free-bar', drawer).textContent = pr ? `Promo: ${pr.label}.` : '';
+  $('.free-bar', drawer).textContent = o.transferSavings
+    ? `Pagando por transferencia ahorras ${fmt(o.transferSavings)} (${pr.short}).`
+    : pr ? `Promo: ${pr.label}.` : '';
   $('[data-subtotal]', drawer).textContent = fmt(o.subtotal - o.discount);
 }
 export function lineHtml(l) {

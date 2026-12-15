@@ -49,7 +49,6 @@
       "id": "2x50-transferencia",
       "productId": "ova-pro-500",
       "minQty": 2,
-      "perBundle": true,
       "unitPrice": 2500,
       "payMethod": "transfer",
       "label": "2 × 500 g por $50 pagando por transferencia",

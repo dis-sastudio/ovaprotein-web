@@ -73,7 +73,7 @@ try {
   });
   await ok('Pedido manual de WhatsApp reconoce al cliente', async () => {
     const r = await post('/api/admin/pedidos', { items: [{ id: 'ova-pro-500', qty: 3 }], zone: 'local', payMethod: 'transfer', status: 'pagado', channel: 'whatsapp', customer: { docType: 'cedula', document: '1712345678', name: 'Ana Pérez' } }, auth());
-    const d = await r.json(); assert.equal(r.status, 200, JSON.stringify(d)); assert.equal(d.order.total, 7900); // 2 por $50 + 1 a $27 + envío Quito $2
+    const d = await r.json(); assert.equal(r.status, 200, JSON.stringify(d)); assert.equal(d.order.total, 7700);
     const c = await (await fetch(base + '/api/admin/clientes/1712345678', { headers: auth() })).json();
     assert.equal(c.customer.orders.length, 2); assert.equal(c.customer.address, 'Av. Amazonas N24-100');
   });
