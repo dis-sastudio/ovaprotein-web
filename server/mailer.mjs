@@ -119,13 +119,18 @@ export function tplDelivered(o) {
 
 export function tplOwnerNew(o) {
   const c = o.customer;
-  const html = `<h2>Nuevo pedido ${esc(o.id)} — ${money(o.total)}</h2>
+  const paid = o.status === 'pagado';
+  const card = o.payMethod === 'card';
+  const title = paid ? (card ? 'Venta pagada con tarjeta' : 'Venta pagada') : (o.payMethod === 'transfer' ? 'Nuevo pedido por transferencia (por cobrar)' : 'Nuevo pedido (por cobrar)');
+  const waPhone = String(c.phone || '').replace(/\D/g, '').replace(/^0(?=9\d{8}$)/, '593');
+  const html = `<h2>${title}: ${esc(o.id)} — ${money(o.total)}</h2>
 <p>Canal: ${esc(o.channel)} · Pago: ${esc(o.payMethod)} · Estado: ${esc(o.status)}</p>
 <ul>${o.lines.map((l) => `<li>${l.qty} × ${esc(l.name)} — ${money(l.total)}</li>`).join('')}</ul>
 <p>Envío (${esc(o.zone.label)}): ${money(o.shipping)}<br><strong>Total: ${money(o.total)}</strong></p>
 <p><strong>${esc(c.name)}</strong> · ${esc(c.docType)} ${esc(c.document)}<br>${esc(c.phone)} · ${esc(c.email)}<br>${esc(c.address)}, ${esc(c.city)}, ${esc(c.province)}<br>Ref: ${esc(c.reference)}<br>Notas: ${esc(o.notes)}</p>
-<p><a href="${siteUrl()}/admin/#${esc(o.id)}">Abrir en el panel</a> · <a href="https://wa.me/${esc(c.phone.replace(/\D/g, ''))}">WhatsApp del cliente</a></p>`;
-  return { subject: `Nuevo pedido ${o.id} — ${money(o.total)} (${o.customer.city})`, html, text: `Nuevo pedido ${o.id} ${money(o.total)}` };
+<p><a href="${siteUrl()}/admin/#${esc(o.id)}">Abrir en el panel</a> · <a href="https://wa.me/${esc(waPhone)}">WhatsApp del cliente</a></p>`;
+  const icon = paid ? '💰' : '🧾';
+  return { subject: `${icon} ${title}: ${o.id} — ${money(o.total)} (${o.customer.city})`, html, text: `${title}: ${o.id} ${money(o.total)}` };
 }
 
 const TEMPLATES = { recibido: tplOrderReceived, pagado: tplPaid, enviado: tplShipped, entregado: tplDelivered };
