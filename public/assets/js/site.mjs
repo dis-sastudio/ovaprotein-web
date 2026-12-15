@@ -18,5 +18,5 @@ export default {
  "hours": "Lunes a sábado, 08:00 a 19:00",
  "reviewer": "",
  "lastUpdated": "2026-11-21",
- "cardPayments": false
+ "cardPayments": true
 };

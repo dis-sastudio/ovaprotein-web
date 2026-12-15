@@ -7,7 +7,7 @@ Datos clave (actualizado 2026-11-21):
 - Por 100 g: 357,48 kcal; proteína 83,07 g; carbohidratos 4,05 g; grasa 1,00 g; cenizas 4,88 g; humedad 7,00 g; lactosa 0 g.
 - Por porción (32 g = 4 scoops de 8 g): 114 kcal; 26,6 g proteína; ≈2,4 g leucina; ≈5,7 g BCAA; ≈12,4 g aminoácidos esenciales.
 - Presentación y precios (USD, IVA incluido): OVA PRO+ 500 g $27.00. Promoción: 2 bolsas por $50.00 ($25.00 c/u) solo pagando por transferencia. No hay presentación de 1 kg por ahora.
-- Envío no incluido; se cobra según la ciudad (Quito $2, otras provincias $5). Pagos: transferencia o depósito bancario (pago con tarjeta próximamente).
+- Envío no incluido; se cobra según la ciudad (Quito $2, otras provincias $5). Pagos: Visa/Mastercard vía PayPhone, saldo PayPhone y transferencia.
 - Alérgenos: contiene huevo. Sin lácteos. Sin sabor, sin endulzantes.
 - Contacto: WhatsApp +593969448179 · hola@ovaprotein.com · Instagram https://www.instagram.com/ovaprotein/
 
@@ -80,7 +80,7 @@ Precios con IVA incluido. El envío se cobra aparte según tu ciudad.
 ## 1 bolsa
 $27.00
 
-15 porciones · pago por transferencia
+15 porciones · tarjeta o transferencia
 Agregar al carrito
 
 Promo
@@ -184,7 +184,7 @@ No. No lleva endulzantes, saborizantes ni colorantes, por eso puedes mezclarla c
 ¿Cuánto cuesta OVA PRO+ en Ecuador?
 OVA PRO+ 500 g cuesta $27.00, IVA incluido. En promoción, 2 bolsas cuestan $50.00 ($25.00 cada una) pagando por transferencia. El envío se cobra aparte según tu ciudad.
 ¿Cómo pago?
-Por transferencia o depósito bancario. Haces tu pedido en el carrito o por WhatsApp y te enviamos los datos. Con transferencia aplica la promo de 2 bolsas por $50.00.
+Con tarjeta de crédito o débito Visa o Mastercard a través de PayPhone, con saldo PayPhone, o por transferencia coordinando por WhatsApp.
 ¿Quién no debería tomarla?
 Personas con alergia al huevo. Si estás embarazada, tienes enfermedad renal u otra condición médica, consulta a tu médico o nutricionista antes de usar suplementos proteicos.
 
@@ -506,7 +506,7 @@ Llevas dos bolsas de 500 g a $25.00 cada una, en vez de $27.00, pagando por tran
 
  Pedir la promo Armar pedido en el carrito
 
-Válida solo con pago por transferencia o depósito. El envío no está incluido. Precios con IVA incluido. Promoción válida hasta agotar stock o hasta que se anuncie su cambio en esta página.
+Válida solo con pago por transferencia o depósito; con tarjeta el precio es $27.00 por bolsa. El envío no está incluido. Precios con IVA incluido. Promoción válida hasta agotar stock o hasta que se anuncie su cambio en esta página.
 
 ¿Tienes un gimnasio o quieres distribuir? Pregunta por precios de mayoreo.
 
@@ -1017,7 +1017,7 @@ No. No lleva endulzantes, saborizantes ni colorantes, por eso puedes mezclarla c
 ¿Cuánto cuesta OVA PRO+ en Ecuador?
 OVA PRO+ 500 g cuesta $27.00, IVA incluido. En promoción, 2 bolsas cuestan $50.00 ($25.00 cada una) pagando por transferencia. El envío se cobra aparte según tu ciudad.
 ¿Cómo pago?
-Por transferencia o depósito bancario. Haces tu pedido en el carrito o por WhatsApp y te enviamos los datos. Con transferencia aplica la promo de 2 bolsas por $50.00.
+Con tarjeta de crédito o débito Visa o Mastercard a través de PayPhone, con saldo PayPhone, o por transferencia coordinando por WhatsApp.
 ¿Quién no debería tomarla?
 Personas con alergia al huevo. Si estás embarazada, tienes enfermedad renal u otra condición médica, consulta a tu médico o nutricionista antes de usar suplementos proteicos.
 ¿Cuántas porciones trae cada bolsa?
@@ -1040,6 +1040,8 @@ Ningún alimento engorda por sí solo; depende de tus calorías totales. Una por
 Sí. La proteína no tiene género. Igual estamos preparando OVA HER, una línea pensada para mujeres.
 ¿Es apta para vegetarianos?
 Sí para ovo-vegetarianos. No es apta para veganos porque proviene del huevo.
+¿Es seguro pagar en la web?
+Sí. El pago lo procesa PayPhone, una pasarela ecuatoriana certificada PCI DSS. Nosotros nunca vemos ni guardamos los datos de tu tarjeta.
 
 ¿No encuentras tu respuesta? Escríbenos por WhatsApp.
 
@@ -1065,6 +1067,8 @@ Inicio / Envíos y pagos
 
 ## Formas de pago
 
+- Tarjeta de crédito o débito Visa y Mastercard, procesada por PayPhone. La pasarela es certificada PCI DSS y usa 3-D Secure.
+- Saldo PayPhone desde la app.
 - Transferencia o depósito: elige “Transferencia” en el carrito o escríbenos por WhatsApp. Con transferencia aplica la promo de 2 bolsas por $50.00.
 
 Todos los precios incluyen IVA. Emitimos factura electrónica con los datos que ingreses en el carrito.
