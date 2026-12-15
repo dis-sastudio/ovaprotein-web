@@ -34,7 +34,7 @@ export const cart = {
     storeSet(c);
   },
   clear() { storeSet({ items: [], coupon: '', zone: storeGet().zone }); },
-  order() { return computeOrder(storeGet()); },
+  order() { const c = storeGet(); return computeOrder({ ...c, payMethod: site.cardPayments ? (c.pay || 'card') : 'transfer' }); },
 };
 
 export const img = (name, size = 'sm') => `/assets/img/${name}-${size}.webp`;
@@ -111,7 +111,17 @@ document.addEventListener('click', (e) => {
     const qtyInput = add.dataset.qtyFrom ? $(add.dataset.qtyFrom) : null;
     const id = (add.dataset.variantFrom ? $(`${add.dataset.variantFrom}:checked`)?.value : add.dataset.add) || $('input[name="variant"]')?.value;
     if (!id) return;
-    cart.add(id, qtyInput ? Math.max(1, parseInt(qtyInput.value, 10) || 1) : 1);
+    if (add.dataset.qtyMin) {
+      // Botones de promo: deja al menos N unidades (sin sumar de más) y marca la forma de pago.
+      const c = cart.get();
+      const want = Math.max(1, Math.min(20, parseInt(add.dataset.qtyMin, 10) || 1));
+      const it = c.items.find((x) => x.id === id);
+      if (!it) c.items.push({ id, qty: want }); else if (it.qty < want) it.qty = want;
+      if (add.dataset.pay) c.pay = add.dataset.pay;
+      cart.set(c);
+    } else {
+      cart.add(id, qtyInput ? Math.max(1, parseInt(qtyInput.value, 10) || 1) : 1);
+    }
     window.gtag?.('event', 'add_to_cart', { currency: 'USD', items: [{ item_id: id }] });
     openDrawer();
     return;
