@@ -21,14 +21,18 @@ export function computeOrder({ items = [], coupon = '', zone = '', payMethod = '
     const qty = Math.max(0, Math.min(20, parseInt(it.qty, 10) || 0));
     if (!p || !qty) continue;
     if (!p.inStock) { errors.push(`${p.name} está agotado.`); continue; }
-    let unit = p.price;
+    let total = p.price * qty;
     let promo = null;
     for (const pr of promosFor(p.id)) {
       if (qty < pr.minQty) continue;
-      if (pr.payMethod === 'transfer') transferSavings += (p.price - pr.unitPrice) * qty;
-      if (!pr.payMethod || pr.payMethod === method) { unit = Math.min(unit, pr.unitPrice); promo = pr; }
+      // perBundle: el precio de promo solo cubre grupos completos (2 por $50; la bolsa suelta va a precio normal).
+      const promoQty = pr.perBundle ? Math.floor(qty / pr.minQty) * pr.minQty : qty;
+      const promoTotal = promoQty * pr.unitPrice + (qty - promoQty) * p.price;
+      if (pr.payMethod === 'transfer') transferSavings += p.price * qty - promoTotal;
+      if ((!pr.payMethod || pr.payMethod === method) && promoTotal < total) { total = promoTotal; promo = pr; }
     }
-    lines.push({ id: p.id, sku: p.sku, name: p.name, qty, unit, regular: p.price, total: unit * qty, promo: promo ? { id: promo.id, label: promo.label } : null });
+    const unit = Math.round(total / qty);
+    lines.push({ id: p.id, sku: p.sku, name: p.name, qty, unit, regular: p.price, total, promo: promo ? { id: promo.id, label: promo.label } : null });
   }
   if (method === 'transfer') transferSavings = 0;
   const subtotal = lines.reduce((s, l) => s + l.total, 0);

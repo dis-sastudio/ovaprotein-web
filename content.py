@@ -505,7 +505,7 @@ def PAGES_CONTENT(c):
 <div class="field"{"" if CAT["coupons"] else " hidden"}><label for="cupon">Código de descuento</label><div class="coupon"><input id="cupon" autocomplete="off"><button type="button" class="btn btn-ghost" id="aplicar">Aplicar</button></div><p class="msg" id="cupon-msg" aria-live="polite"></p></div>
 <fieldset class="paym"><legend>Forma de pago</legend>
 <label{"" if CARD else " hidden"}><input type="radio" name="pago" value="card"{" checked" if CARD else ""}><span><strong>Tarjeta</strong> Visa o Mastercard con PayPhone. {money(p500['price'])} por bolsa.</span></label>
-<label><input type="radio" name="pago" value="transfer"{"" if CARD else " checked"}><span><strong>Transferencia o depósito</strong> Pedido por WhatsApp. 2 o más bolsas a {money(PROMO['unitPrice'])} c/u.</span></label>
+<label><input type="radio" name="pago" value="transfer"{"" if CARD else " checked"}><span><strong>Transferencia o depósito</strong> Cada 2 bolsas por {promo_price}.</span></label>
 </fieldset>
 <div id="card-box"{"" if CARD else " hidden"}><button type="button" class="btn btn-primary btn-block" id="pay-card">Pagar con tarjeta</button>
 <label style="display:flex;gap:.45rem;font-size:.88rem;margin:.6rem 0;color:var(--muted)"><input type="checkbox" id="pay-app"> Prefiero pagar con mi saldo de la app PayPhone</label>
