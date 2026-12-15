@@ -8,7 +8,11 @@ const KEY = 'ova_cart_v1';
 
 /* ---------- Carrito (localStorage) ---------- */
 function storeGet() {
-  try { return JSON.parse(localStorage.getItem(KEY)) || { items: [], coupon: '', zone: 'nacional' }; }
+  try {
+    const c = JSON.parse(localStorage.getItem(KEY)) || { items: [], coupon: '', zone: 'nacional' };
+    c.items = (c.items || []).filter((x) => x && x.id);
+    return c;
+  }
   catch { return { items: [], coupon: '', zone: 'nacional' }; }
 }
 function storeSet(c) {
@@ -105,7 +109,8 @@ document.addEventListener('click', (e) => {
   if (add) {
     e.preventDefault();
     const qtyInput = add.dataset.qtyFrom ? $(add.dataset.qtyFrom) : null;
-    const id = add.dataset.variantFrom ? $(`${add.dataset.variantFrom}:checked`).value : add.dataset.add;
+    const id = (add.dataset.variantFrom ? $(`${add.dataset.variantFrom}:checked`)?.value : add.dataset.add) || $('input[name="variant"]')?.value;
+    if (!id) return;
     cart.add(id, qtyInput ? Math.max(1, parseInt(qtyInput.value, 10) || 1) : 1);
     window.gtag?.('event', 'add_to_cart', { currency: 'USD', items: [{ item_id: id }] });
     openDrawer();

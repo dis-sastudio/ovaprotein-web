@@ -223,7 +223,7 @@ def PAGES_CONTENT(c):
 <input type="hidden" name="variant" value="ova-pro-500">
 <p class="promo-box"><strong>Promo: 2 bolsas por {promo_price}</strong> ({money(PROMO['unitPrice'])} c/u) pagando por transferencia. <a href="{wa(f"Hola, quiero la promo de 2 OVA PRO+ por {promo_price} por transferencia.")}">Pedir la promo por WhatsApp</a></p>
 <div class="buy-row"><div class="qty" role="group" aria-label="Cantidad"><button type="button" data-qty-step="-1" data-target="#pdp-qty" aria-label="Quitar uno">−</button><input id="pdp-qty" type="number" min="1" max="20" value="1" aria-label="Cantidad"><button type="button" data-qty-step="1" data-target="#pdp-qty" aria-label="Agregar uno">+</button></div>
-<button class="btn btn-primary" data-add data-qty-from="#pdp-qty">Agregar al carrito</button></div>
+<button class="btn btn-primary" data-add="ova-pro-500" data-qty-from="#pdp-qty">Agregar al carrito</button></div>
 <a class="btn btn-wa btn-block" data-wa-variant href="{wa(f"Hola, quiero pedir {p500['name']} ({money(p500['price'])}).")}">{c["ICON_WA"]} Pedir por WhatsApp</a>
 <ul class="assure"><li>Envío no incluido: {money(CAT['shipping']['zones'][0]['price'])} en Quito, {ship_nat} a otras provincias.</li><li>Paga con Visa o Mastercard a través de PayPhone, o por transferencia.</li><li>Contiene huevo. No apta para personas alérgicas al huevo.</li></ul>
 </div></div>
