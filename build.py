@@ -25,6 +25,19 @@ P = {p["id"]: p for p in CAT["products"]}
 e = html.escape
 
 
+import hashlib as _hashlib
+_ASSET_V = {}
+def asset_v(kind):
+    """Versión corta del contenido de /assets/js o /assets/css, para que cada despliegue cambie la URL."""
+    if kind not in _ASSET_V:
+        h = _hashlib.sha1()
+        for f in sorted((ROOT / "public/assets" / kind).glob("*")):
+            if f.is_file() and f.name not in ("catalog.mjs", "site.mjs"):
+                h.update(f.name.encode()); h.update(f.read_bytes())
+        _ASSET_V[kind] = h.hexdigest()[:10]
+    return _ASSET_V[kind]
+
+
 def money(c):
     return f"${c/100:,.2f}"
 
@@ -153,7 +166,7 @@ def layout(path, title, desc, body, schema=(), noindex=False, og="og-ova-pro.jpg
     canon = URL + path
     nav = "".join(f'<a href="{p}"{" aria-current=page" if path.startswith(p) else ""}>{n}</a>' for p, n in NAV)
     sch = "".join(jsonld(s) for s in schema)
-    js = "".join(f'<script type="module" src="/assets/js/{s}.mjs"></script>' for s in scripts)
+    js = "".join(f'<script type="module" src="/assets/js/{s}.mjs?v={asset_v("js")}"></script>' for s in scripts)
     robots = "noindex, follow" if noindex else "index, follow, max-image-preview:large, max-snippet:-1"
     arcsa = f" Notificación sanitaria ARCSA: {e(SITE['arcsa'])}." if SITE["arcsa"] else ""
     return f'''<!doctype html>
@@ -183,7 +196,7 @@ def layout(path, title, desc, body, schema=(), noindex=False, og="og-ova-pro.jpg
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/outfit-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/outfit-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/site.css?v={asset_v("css")}">
 {head_extra}
 {sch}
 <!-- Analítica: pega aquí tu etiqueta de Google Analytics 4 / Meta Pixel -->

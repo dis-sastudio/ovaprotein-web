@@ -51,8 +51,13 @@ async function serveStatic(req, res, urlPath) {
     }
     const ext = path.extname(file).toLowerCase();
     const isAdmin = p.startsWith('/admin');
-    const cache = isAdmin ? 'no-store' : p.startsWith('/assets/js/') ? 'public, max-age=3600' : p.startsWith('/assets/') ? 'public, max-age=31536000, immutable' : 'public, max-age=300';
-    res.writeHead(200, { 'Content-Type': TYPES[ext] || 'application/octet-stream', 'Content-Length': st.size, 'Cache-Control': cache, ...SEC, ...(isAdmin ? { 'X-Robots-Tag': 'noindex, nofollow' } : {}) });
+    // JS y CSS no llevan versión en la URL: el navegador los revalida siempre (ETag → 304 si no cambiaron),
+    // así un despliegue nuevo se ve al instante y no se mezcla HTML nuevo con scripts viejos.
+    const revalidate = ext === '.mjs' || ext === '.js' || ext === '.css';
+    const cache = isAdmin ? 'no-store' : revalidate ? 'no-cache' : p.startsWith('/assets/') ? 'public, max-age=31536000, immutable' : 'public, max-age=300';
+    const etag = `W/"${st.size.toString(36)}-${Math.floor(st.mtimeMs).toString(36)}"`;
+    if (!isAdmin && req.headers['if-none-match'] === etag) { res.writeHead(304, { ETag: etag, 'Cache-Control': cache, ...SEC }); return res.end(); }
+    res.writeHead(200, { 'Content-Type': TYPES[ext] || 'application/octet-stream', 'Content-Length': st.size, 'Cache-Control': cache, ETag: etag, ...SEC, ...(isAdmin ? { 'X-Robots-Tag': 'noindex, nofollow' } : {}) });
     if (req.method === 'HEAD') return res.end();
     fs.createReadStream(file).pipe(res);
   } catch {
